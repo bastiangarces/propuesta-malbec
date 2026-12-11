@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -103,8 +105,8 @@
   <section class="section section--tight" aria-labelledby="trayectoria-title">
     <div class="container span">
       <h2 id="trayectoria-title" class="visually-hidden">Trayectoria</h2>
-      <p class="span__value">46 años</p>
-      <div class="span__line" aria-hidden="true"><span class="span__end">1980</span><div class="dim" data-draw></div><span class="span__end">2026</span></div>
+      <p class="span__value"><span data-years-since="1980-11-22">46</span> años</p>
+      <div class="span__line" aria-hidden="true"><span class="span__end">1980</span><div class="dim" data-draw></div><span class="span__end" data-current-year>2026</span></div>
       <div class="span__foot">
         <p>Fundada el 22 de noviembre de 1980. Hoy en Santiago, Iquique, Antofagasta, Concepción y La Unión.</p>
         <ul>
@@ -278,6 +280,9 @@
   btn.addEventListener('click', () => { const open = nav.classList.toggle('is-open'); btn.setAttribute('aria-expanded', String(open)); });
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   document.querySelectorAll('[data-draw]').forEach((el) => io.observe(el));
+  const now = new Date();
+  document.querySelectorAll('[data-current-year]').forEach((el) => { el.textContent = now.getFullYear(); });
+  document.querySelectorAll('[data-years-since]').forEach((el) => { const [y, m, d] = el.dataset.yearsSince.split('-').map(Number); el.textContent = now.getFullYear() - y - ((now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) ? 1 : 0); });
   document.addEventListener('click', (e) => { document.querySelectorAll('.nav details[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; }); });
 })();
 </script>
